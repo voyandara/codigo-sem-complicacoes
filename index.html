@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código Sem Complicações · 50 mapas visuais para o exame de código</title>
+<meta name="description" content="50 mapas visuais para estudares a prova teórica da carta de condução (categoria B) em Portugal. Cada tema numa página, com exemplo prático e pergunta tipo exame. 12,90 €, pagamento único.">
+<meta property="og:title" content="Código Sem Complicações · 50 mapas visuais">
+<meta property="og:description" content="O código da estrada explicado em 50 mapas visuais, um tema por página. Categoria B, português de Portugal.">
+<meta property="og:image" content="img/mockup.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d4b5c; --teal-2:#14657a; --teal-3:#0a3a47;
+  --yel:#f6c21b; --yel-soft:#fff4cc;
+  --ink:#16252c; --mut:#52646c; --line:#d5e3e8;
+  --bg:#ffffff; --bg-2:#eef5f7; --card:#ffffff;
+  --ok:#2e9e5b; --red:#d6322f;
+  --r:14px; --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+section{padding:56px 0}
+h1,h2,h3{line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,5vw,36px);font-weight:800;color:var(--teal)}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 14px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2);margin-bottom:10px}
+.lead{font-size:18px;color:var(--mut);max-width:640px}
+
+/* botões */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:14px 22px;border-radius:12px;background:var(--yel);color:var(--teal-3);font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;box-shadow:0 3px 0 #c99a06;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 #c99a06}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c99a06}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+@media(min-width:760px){.btn{width:auto;display:inline-flex}}
+
+/* topo */
+.bar{background:var(--teal-3);color:#cfe6ec;font-size:13px;text-align:center;padding:8px 16px}
+.bar b{color:var(--yel);font-weight:600}
+.hero{background:var(--teal);color:#fff;padding:28px 0 0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--yel)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.05;margin-bottom:22px}
+.brand svg{width:40px;height:30px;flex:none}
+.brand span b{display:block;color:var(--yel)}
+.hero-grid{display:grid;gap:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(31px,7.6vw,52px);font-weight:800;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p.sub{font-size:17px;color:#d6ecf2;margin-bottom:18px;max-width:560px}
+.facts{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500;color:#eaf6f9}
+.facts svg{width:18px;height:18px;color:var(--yel);flex:none}
+.hero .price-line{font-size:15px;color:#cfe6ec;margin-top:10px}
+.hero .price-line b{color:#fff;font-size:18px}
+.hero-img{margin:4px -16px 0;position:relative}
+.hero-img img{width:100%;border-radius:0}
+@media(min-width:900px){
+  .hero{padding:40px 0 0}
+  .hero-grid{grid-template-columns:1.02fr 1fr;align-items:center;gap:36px}
+  .hero-img{margin:0 0 40px}
+  .hero-img img{border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+}
+
+/* problema */
+.pains{display:grid;gap:12px;margin-top:22px}
+.pain{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:var(--r);background:var(--bg-2)}
+.pain .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+.pain .ic svg{width:24px;height:24px}
+.pain p{margin:0;color:var(--mut);font-size:15px}
+.pain h3{margin-bottom:4px;font-size:16.5px}
+@media(min-width:760px){.pains{grid-template-columns:repeat(3,1fr)}.pain{flex-direction:column}}
+.turn{margin-top:26px;padding:18px 20px;border-left:5px solid var(--yel);background:var(--yel-soft);border-radius:0 var(--r) var(--r) 0;font-size:16.5px}
+.turn b{color:var(--teal)}
+
+/* galeria */
+.alt{background:var(--bg-2)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.gal button{all:unset;cursor:zoom-in;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(13,75,92,.18);transition:transform .2s ease;aspect-ratio:924/1307}
+.gal button:hover{transform:translateY(-2px)}
+.gal button:focus-visible{outline:3px solid var(--teal-2);outline-offset:2px}
+.gal img{width:100%;height:100%;object-fit:cover}
+.hint{font-size:14px;color:var(--mut);margin-top:12px;text-align:center}
+@media(min-width:900px){.gal{grid-template-columns:repeat(5,1fr)}.gal button:nth-child(n+6){display:none}.gal.all button{display:block}}
+
+/* anatomia */
+.anat{display:grid;gap:26px;margin-top:22px;align-items:start}
+.anat-img{max-width:430px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(13,75,92,.18)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:9px;background:var(--yel);color:var(--teal-3);font-weight:800;display:grid;place-items:center}
+.steps b{display:block;color:var(--teal);font-size:16px}
+.steps span{color:var(--mut);font-size:15px}
+@media(min-width:900px){.anat{grid-template-columns:420px 1fr;gap:44px}}
+
+/* conteúdo */
+.groups{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none}
+.groups li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15.5px}
+.groups li small{font-weight:500;color:var(--mut);font-size:13.5px;white-space:nowrap}
+@media(min-width:760px){.groups{grid-template-columns:1fr 1fr}}
+.extra-box{display:grid;gap:22px;margin-top:34px;padding:22px;border-radius:18px;background:var(--teal);color:#fff;align-items:center}
+.extra-box h3{font-size:21px;color:#fff}
+.extra-box p{color:#d6ecf2;font-size:15.5px}
+.extra-box ul{margin:0;padding-left:18px;color:#eaf6f9;font-size:15px}
+.extra-box li{margin-bottom:6px}
+.extra-box .shot{border-radius:12px;overflow:hidden;max-height:360px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+@media(min-width:900px){.extra-box{grid-template-columns:1fr 1fr;padding:34px;gap:36px}}
+
+/* bónus */
+.bonus{display:grid;gap:16px;margin-top:22px}
+.b-card{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:14px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.b-card img{border-radius:8px;box-shadow:0 4px 12px rgba(13,75,92,.2)}
+.b-card .lbl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--teal-3);background:var(--yel);padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.b-card h3{margin-bottom:4px}
+.b-card p{margin:0;color:var(--mut);font-size:14.5px}
+@media(min-width:900px){.bonus{grid-template-columns:repeat(3,1fr)}.b-card{grid-template-columns:1fr;text-align:left}.b-card img{max-width:220px}}
+
+/* para quem */
+.who{display:grid;gap:14px;margin-top:22px}
+.who > div{padding:20px;border-radius:var(--r);border:1px solid var(--line)}
+.who h3{display:flex;align-items:center;gap:8px}
+.who ul{margin:0;padding:0;list-style:none}
+.who li{display:flex;gap:10px;padding:7px 0;font-size:15.5px}
+.who li svg{flex:none;width:20px;height:20px;margin-top:3px}
+.yes{background:#f2faf5;border-color:#cbe9d6!important}
+.no{background:#fbf6f4;border-color:#efd9d2!important}
+@media(min-width:760px){.who{grid-template-columns:1fr 1fr}}
+
+/* oferta */
+.offer{background:var(--teal);color:#fff}
+.offer h2{color:#fff}
+.o-card{background:#fff;color:var(--ink);border-radius:20px;padding:24px 20px;max-width:560px;margin:24px auto 0;box-shadow:0 20px 50px rgba(0,0,0,.25);border-top:6px solid var(--yel)}
+.o-card img{margin:-8px auto 14px;max-width:340px;width:100%}
+.o-list{list-style:none;margin:0 0 18px;padding:0}
+.o-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.o-list li:last-child{border-bottom:0}
+.o-list svg{flex:none;width:20px;height:20px;color:var(--ok);margin-top:3px}
+.o-price{text-align:center;margin:6px 0 16px}
+.o-price .v{font-size:52px;font-weight:800;color:var(--teal);line-height:1}
+.o-price .v small{font-size:26px}
+.o-price .t{font-size:14.5px;color:var(--mut);margin-top:4px}
+.secure{display:flex;justify-content:center;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);margin-top:12px}
+.secure svg{width:16px;height:16px}
+
+/* garantia */
+.guar{display:grid;gap:18px;align-items:center;padding:24px;border-radius:18px;background:var(--bg-2)}
+.seal{width:110px;height:110px;border-radius:50%;background:var(--yel);display:grid;place-items:center;text-align:center;color:var(--teal-3);font-weight:800;line-height:1.05;margin:0 auto;box-shadow:inset 0 0 0 6px #fff,0 0 0 3px var(--yel)}
+.seal b{font-size:38px;display:block}
+.seal span{font-size:12px;letter-spacing:.04em}
+.guar p{margin:0;color:var(--mut)}
+@media(min-width:760px){.guar{grid-template-columns:130px 1fr;padding:30px}}
+
+/* como recebes */
+.how{display:grid;gap:12px;margin-top:22px;list-style:none;padding:0;counter-reset:h}
+.how li{padding:16px;border-radius:var(--r);border:1px solid var(--line);position:relative;padding-left:62px}
+.how li::before{counter-increment:h;content:counter(h);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center}
+.how b{display:block}
+.how span{color:var(--mut);font-size:15px}
+@media(min-width:900px){.how{grid-template-columns:repeat(4,1fr)}}
+
+/* faq */
+.faq{max-width:760px;margin:22px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:2px}
+.faq p{color:var(--mut);padding:0 0 18px;margin:0}
+
+/* fecho */
+.closing{background:var(--teal-3);color:#fff;text-align:center}
+.closing h2{color:#fff}
+.closing p{color:#cfe6ec;max-width:560px;margin:0 auto 22px}
+footer{background:#07303b;color:#8fb3bd;font-size:13px;padding:28px 0 90px;text-align:center}
+footer p{margin:0 0 8px}
+
+/* barra fixa no telemóvel */
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s ease;z-index:40}
+.sticky.on{transform:none}
+.sticky .p{font-weight:800;color:var(--teal);font-size:20px;white-space:nowrap}
+.sticky .p small{display:block;font-size:11.5px;font-weight:500;color:var(--mut)}
+.sticky .btn{min-height:50px;font-size:16px;flex:1}
+@media(min-width:900px){.sticky{display:none}footer{padding-bottom:28px}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,30,38,.92);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:92vh;width:auto;max-width:100%;border-radius:8px}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:14px;right:14px}
+.lb .pv{left:10px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:900px){section{padding:84px 0}}
+</style>
+</head>
+<body>
+
+<div class="bar">Exame de código · Categoria B · <b>Português de Portugal</b></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand" aria-label="Código Sem Complicações">
+        <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 29C8 18 18 9 38 3" stroke="#f6c21b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 29C15 21 23 14 38 9" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg>
+        <span>CÓDIGO SEM<b>COMPLICAÇÕES</b></span>
+      </div>
+      <div class="tags"><span class="tag">50 mapas visuais</span><span class="tag">+ 3 bónus</span><span class="tag">PDF · acesso imediato</span></div>
+      <h1>O código da estrada em <em>50 mapas visuais</em>, um tema por página.</h1>
+      <p class="sub">Para quem vai fazer a prova teórica da carta (categoria B) e quer perceber as regras de uma vez, em vez de decorar páginas de manual.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exemplo prático em cada mapa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pergunta tipo exame</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Base legal indicada</li>
+      </ul>
+      <a class="btn comprar" href="#comprar">Quero os 50 mapas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <p class="price-line"><b>12,90 €</b> · pagamento único · sem mensalidades</p>
+    </div>
+    <div class="hero-img">
+      <img src="img/mockup.webp" width="1100" height="826" alt="Código Sem Complicações: livro dos 50 mapas visuais com os 3 bónus, num tablet e num telemóvel" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="problem">
+  <div class="wrap">
+    <span class="kicker">O problema</span>
+    <h2>Lês o manual, fazes testes… e continuas a falhar nas mesmas perguntas?</h2>
+    <div class="pains">
+      <div class="pain">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke="#d6322f" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="#16252c" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div><h3>Sinais parecidos</h3><p>A mesma forma ou o mesmo número, com cores diferentes, e o significado muda por completo.</p></div>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#0d4b5c" stroke-width="2.4"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4" stroke="#0d4b5c" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div><h3>Quem passa primeiro</h3><p>Cruzamentos, rotundas, agentes e veículos prioritários: a pergunta que mais engana no exame.</p></div>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#d6322f" stroke-width="2.4"/><text x="12" y="15.6" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="9" fill="#16252c">50</text></svg></div>
+        <div><h3>Números que fogem</h3><p>Velocidades, distâncias, taxas de álcool, pontos da carta. Sabes que já leste, mas no teste ficas na dúvida.</p></div>
+      </div>
+    </div>
+    <p class="turn">O problema não és tu. O manual dá-te texto corrido; o exame pede que <b>reconheças a situação</b> em segundos. Foi para isso que fizemos os mapas.</p>
+  </div>
+</section>
+
+<section class="alt" id="ver">
+  <div class="wrap">
+    <span class="kicker">Vê por dentro</span>
+    <h2>Cada tema cabe numa só página.</h2>
+    <p class="lead">Estes são alguns dos 50 mapas, tal como estão no PDF.</p>
+    <div class="gal" id="gal">
+      <button data-i="0" aria-label="Ampliar mapa 01, Como ler um sinal"><img src="img/mapa01-p.webp" width="360" height="509" loading="lazy" alt="Mapa 01: Como ler um sinal, formas e cores"></button>
+      <button data-i="1" aria-label="Ampliar mapa 13, Cedência de passagem"><img src="img/mapa13-p.webp" width="360" height="509" loading="lazy" alt="Mapa 13: Cedência de passagem"></button>
+      <button data-i="2" aria-label="Ampliar mapa 14, Rotundas"><img src="img/mapa14-p.webp" width="360" height="509" loading="lazy" alt="Mapa 14: Rotundas"></button>
+      <button data-i="3" aria-label="Ampliar mapa 17, Limites de velocidade"><img src="img/mapa17-p.webp" width="360" height="509" loading="lazy" alt="Mapa 17: Limites de velocidade"></button>
+      <button data-i="4" aria-label="Ampliar mapa 19, Distância de segurança"><img src="img/mapa19-p.webp" width="360" height="509" loading="lazy" alt="Mapa 19: Distância de segurança"></button>
+      <button data-i="5" aria-label="Ampliar mapa 21, Ultrapassagem"><img src="img/mapa21-p.webp" width="360" height="509" loading="lazy" alt="Mapa 21: Ultrapassagem"></button>
+      <button data-i="6" aria-label="Ampliar mapa 38, Álcool, drogas e medicamentos"><img src="img/mapa38-p.webp" width="360" height="509" loading="lazy" alt="Mapa 38: Álcool, drogas e medicamentos"></button>
+      <button data-i="7" aria-label="Ampliar mapa 40, Carta por pontos"><img src="img/mapa40-p.webp" width="360" height="509" loading="lazy" alt="Mapa 40: Carta por pontos"></button>
+      <button data-i="8" aria-label="Ampliar mapa 46, Estacionar bem"><img src="img/mapa46-p.webp" width="360" height="509" loading="lazy" alt="Mapa 46: Estacionar bem"></button>
+    </div>
+    <p class="hint">Toca num mapa para o ver em grande.</p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <span class="kicker">Como funciona um mapa</span>
+    <h2>Lês, vês o exemplo e testas logo.</h2>
+    <div class="anat">
+      <div class="anat-img"><img src="img/mapa14.webp" width="900" height="1273" loading="lazy" alt="Mapa 14, Rotundas, completo"></div>
+      <ol class="steps">
+        <li><div><b>O que é?</b><span>A regra explicada numa ou duas frases, sem linguagem de lei.</span></div></li>
+        <li><div><b>Os pontos a conhecer</b><span>6 a 8 regras ou sinais numerados, cada um com o seu desenho.</span></div></li>
+        <li><div><b>Exemplo prático</b><span>Uma ilustração da situação na estrada, como a vais ver na pergunta do exame.</span></div></li>
+        <li><div><b>Testa o teu conhecimento</b><span>Uma pergunta tipo exame com a resposta certa, para confirmares que percebeste.</span></div></li>
+        <li><div><b>Atenção!</b><span>A ratoeira mais comum desse tema e a base legal no rodapé.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="conteudo">
+  <div class="wrap">
+    <span class="kicker">O que recebes</span>
+    <h2>50 mapas organizados por temas.</h2>
+    <ul class="groups">
+      <li>Sinais e sinalização <small>12 mapas</small></li>
+      <li>Prioridades e cruzamentos <small>5 mapas</small></li>
+      <li>Velocidade e distâncias <small>4 mapas</small></li>
+      <li>Manobras <small>7 mapas</small></li>
+      <li>Parar e estacionar <small>3 mapas</small></li>
+      <li>Tipos de via <small>2 mapas</small></li>
+      <li>O carro, a carga e os passageiros <small>8 mapas</small></li>
+      <li>O condutor e a segurança <small>5 mapas</small></li>
+      <li>Carta, pontos e coimas <small>3 mapas</small></li>
+      <li>Revisão final <small>1 mapa</small></li>
+    </ul>
+    <div class="extra-box">
+      <div>
+        <h3>E quando erras uma pergunta?</h3>
+        <p>O PDF tem uma secção chamada <b>"Onde estás a errar?"</b>: procuras o tipo de pergunta em que falhas e carregas no mapa certo.</p>
+        <ul>
+          <li>Navegação por ligações: índice, mapas e erros ligados entre si.</li>
+          <li>Treino guiado em 3 temas difíceis: Responde, Percebe, Aplica, Confirma.</li>
+          <li>Funciona no telemóvel, tablet ou computador, e podes imprimir.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/onde-errar.webp" width="830" height="860" loading="lazy" alt="Página Onde estás a errar? do PDF, com os tipos de erro e os mapas a rever"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bonus">
+  <div class="wrap">
+    <span class="kicker">Incluído no preço</span>
+    <h2>3 bónus para treinares até ao exame.</h2>
+    <div class="bonus">
+      <div class="b-card"><img src="img/bonus1.webp" width="480" height="720" loading="lazy" alt="Capa do Bónus 1, Caderno de Testes">
+        <div><span class="lbl">BÓNUS 1</span><h3>Caderno de Testes</h3><p>100 perguntas tipo exame com solução, explicação e o mapa onde rever cada uma.</p></div></div>
+      <div class="b-card"><img src="img/bonus2.webp" width="480" height="720" loading="lazy" alt="Capa do Bónus 2, Cartões de Revisão">
+        <div><span class="lbl">BÓNUS 2</span><h3>Cartões de Revisão</h3><p>60 cartões para imprimir e dobrar, com as regras e os números que mais aparecem.</p></div></div>
+      <div class="b-card"><img src="img/bonus3.webp" width="480" height="720" loading="lazy" alt="Capa do Bónus 3, Plano de 14 Dias">
+        <div><span class="lbl">BÓNUS 3</span><h3>Plano de 14 Dias</h3><p>O que estudar em cada dia até ao exame, com a lista para a véspera.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Para quem é</span>
+    <h2>Feito para a prova teórica em Portugal.</h2>
+    <div class="who">
+      <div class="yes">
+        <h3>É para ti se…</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#2e9e5b" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vais tirar a carta de ligeiros (categoria B) em Portugal.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#2e9e5b" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprendes melhor com imagens e exemplos do que com texto corrido.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#2e9e5b" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Já fazes testes, mas há temas que nunca ficam.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#2e9e5b" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Queres rever tudo nos dias antes do exame sem reler o manual.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Não é para ti se…</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#d6322f" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Procuras algo que substitua a escola de condução. Os mapas ajudam-te a estudar, não dispensam as aulas.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#d6322f" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Vais tirar outra categoria (motas, pesados) ou fazer o exame noutro país.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#d6322f" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Queres uma garantia de aprovação. Ninguém a pode dar com honestidade.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="comprar">
+  <div class="wrap">
+    <h2 style="text-align:center">Tudo o que recebes</h2>
+    <div class="o-card">
+      <img src="img/mockup.webp" width="1100" height="826" loading="lazy" alt="Os 50 mapas e os 3 bónus">
+      <ul class="o-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>50 mapas visuais</b> do código da estrada, categoria B</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Secção "Onde estás a errar?" e treino guiado</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Bónus 1:</b> Caderno de Testes (100 perguntas)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Bónus 2:</b> Cartões de Revisão (60 cartões)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Bónus 3:</b> Plano de 14 Dias</span></li>
+      </ul>
+      <div class="o-price"><div class="v">12,90<small> €</small></div><div class="t">Pagamento único · acesso imediato · sem mensalidades</div></div>
+      <a class="btn comprar" href="#comprar" style="width:100%">Quero os 50 mapas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>Pagamento seguro · recebes os ficheiros por email</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="seal"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
+      <div>
+        <h2 style="font-size:clamp(22px,4.5vw,28px)">Experimenta durante 7 dias.</h2>
+        <p>Se achares que os mapas não te ajudam a estudar, envia-nos um email nos 7 dias seguintes à compra e devolvemos-te o valor pago. Sem perguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Depois de comprares</span>
+    <h2>Começas a estudar em minutos.</h2>
+    <ol class="how">
+      <li><b>Pagas em segurança</b><span>No checkout, com o teu cartão.</span></li>
+      <li><b>Recebes um email</b><span>Logo a seguir, com o link para descarregar os PDFs.</span></li>
+      <li><b>Abres onde quiseres</b><span>Telemóvel, tablet ou computador.</span></li>
+      <li><b>Estudas ou imprimes</b><span>Segue o Plano de 14 Dias ou vai direto aos teus erros.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <h2 style="text-align:center">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Está em português de Portugal?</summary><p>Sim. Os mapas foram escritos em português de Portugal e seguem o Código da Estrada e o Regulamento de Sinalização do Trânsito portugueses. Cada mapa indica a base legal no rodapé.</p></details>
+      <details><summary>Substitui a escola de condução?</summary><p>Não. Os mapas são um material de estudo para te ajudar a perceber e rever a matéria da prova teórica. As aulas e os testes da tua escola continuam a ser essenciais.</p></details>
+      <details><summary>Serve para que categoria?</summary><p>Para a categoria B (ligeiros). Muitas regras são comuns a outras categorias, mas os exemplos e as perguntas foram pensados para a carta de ligeiros.</p></details>
+      <details><summary>É um livro físico?</summary><p>Não, é digital. Recebes ficheiros PDF que podes abrir no telemóvel, tablet ou computador, e imprimir se preferires estudar em papel.</p></details>
+      <details><summary>Como recebo o material?</summary><p>Logo após o pagamento recebes um email com o link para descarregar os PDFs. Se não o vires, procura na pasta de spam ou promoções.</p></details>
+      <details><summary>Garantem que passo no exame?</summary><p>Não, e desconfia de quem garanta. O que os mapas fazem é organizar a matéria de forma visual e mostrar-te onde estás a falhar. O resultado depende do teu estudo.</p></details>
+      <details><summary>E se não gostar?</summary><p>Tens 7 dias de garantia. Envia-nos um email nesse prazo e devolvemos o valor pago.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Estuda o código com mapas, não com páginas de texto.</h2>
+    <p>50 mapas visuais e 3 bónus por 12,90 €, com 7 dias de garantia.</p>
+    <a class="btn comprar" href="#comprar">Quero os 50 mapas
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Código Sem Complicações · Material de apoio ao estudo da prova teórica, categoria B.</p>
+    <p>Este produto não é afiliado nem aprovado pelo IMT ou por qualquer escola de condução.</p>
+    <p>Este site não faz parte do site do Facebook nem da Meta Platforms, Inc.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p">12,90 €<small>3 bónus incluídos</small></div>
+  <a class="btn comprar" href="#comprar">Quero os 50 mapas</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Mapa ampliado">
+  <button class="x" aria-label="Fechar">×</button>
+  <button class="pv" aria-label="Mapa anterior">‹</button>
+  <img alt="">
+  <button class="nx" aria-label="Mapa seguinte">›</button>
+</div>
+
+<script>
+// link do checkout Payhip: troca aqui quando o produto estiver criado
+var CHECKOUT = '';
+if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) { a.href = CHECKOUT; });
+
+// galeria
+(function () {
+  var nums = ['01','13','14','17','19','21','38','40','46'];
+  var lb = document.getElementById('lb'), img = lb.querySelector('img'), i = 0, last;
+  function show(n) { i = (n + nums.length) % nums.length; img.src = 'img/mapa' + nums[i] + '.webp'; img.alt = 'Mapa ' + nums[i]; }
+  document.getElementById('gal').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    last = b; show(+b.dataset.i); lb.classList.add('on'); lb.querySelector('.x').focus();
+  });
+  function close() { lb.classList.remove('on'); if (last) last.focus(); }
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.pv').onclick = function () { show(i - 1); };
+  lb.querySelector('.nx').onclick = function () { show(i + 1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1);
+  });
+  // deslizar no telemóvel
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); x0 = null; });
+})();
+
+// barra fixa: aparece depois do topo e esconde-se na oferta
+(function () {
+  var s = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('comprar');
+  if (!('IntersectionObserver' in window)) return;
+  var heroOut = false, offerIn = false;
+  function upd() { s.classList.toggle('on', heroOut && !offerIn); }
+  new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(function (e) { offerIn = e[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(offer);
+})();
+</script>
+<script src="contador.js" defer></script>
+</body>
+</html>
