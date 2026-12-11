@@ -65,7 +65,12 @@ p{margin:0 0 14px}
 .brand span b{display:block;color:var(--yel)}
 .hero-grid{display:grid;gap:0;grid-template-areas:"top" "img" "rest"}
 .hero-top{grid-area:top}.hero-rest{grid-area:rest;padding-bottom:30px}.hero-img{grid-area:img}
-.hero .brand{margin-bottom:14px}.hero .tags{margin-bottom:12px}
+.hero .tags{margin-bottom:12px}
+.topnav{border-bottom:1px solid rgba(255,255,255,.12);margin:-28px 0 22px}
+.topnav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.topnav .brand{margin:0;font-size:13.5px}
+.topnav .brand svg{width:34px;height:26px}
+.mini-cta{flex:none;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--teal-3);background:var(--yel);border-radius:99px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .tag{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
 .hero h1{font-size:clamp(31px,7.6vw,52px);font-weight:800;margin-bottom:14px}
@@ -83,7 +88,8 @@ p{margin:0 0 14px}
   .hero-grid{grid-template-columns:1.02fr 1fr;grid-template-areas:"top img" "rest img";column-gap:36px;align-items:end}
   .hero-rest{align-self:start;padding-bottom:40px}
   .hero-img{margin:0 0 40px;align-self:center}
-  .hero .brand{margin-bottom:22px}
+  .topnav{margin:-40px 0 34px}
+  .topnav .brand{font-size:15px}
   .hero-img img{border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 }
 
@@ -153,6 +159,20 @@ p{margin:0 0 14px}
 .b-card h3{margin-bottom:4px}
 .b-card p{margin:0;color:var(--mut);font-size:14.5px}
 @media(min-width:900px){.bonus{grid-template-columns:repeat(3,1fr)}.b-card{grid-template-columns:1fr;text-align:left}.b-card img{max-width:220px}}
+
+/* área de membros */
+.area-sec{background:var(--teal);color:#fff}
+.area-sec h2{color:#fff}.area-sec .kicker{color:var(--yel)}.area-sec .lead{color:#d6ecf2}
+.phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -16px 0;padding:6px 16px 14px;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.phone{flex:none;width:62%;max-width:260px;margin:0;scroll-snap-align:center;border-radius:30px;padding:9px;background:#0a2a33;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.12)}
+.phone img{border-radius:22px;width:100%}
+@media(min-width:900px){.phones{justify-content:center;overflow:visible;margin:30px 0 0}.phone{width:260px}.phone:nth-child(2){transform:translateY(-18px)}}
+.feats{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.feats li{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.feats b{display:block;color:var(--yel);font-size:15.5px}
+.feats span{color:#d6ecf2;font-size:14.5px}
+@media(min-width:760px){.feats{grid-template-columns:repeat(3,1fr)}}
 
 /* para quem */
 .who{display:grid;gap:14px;margin-top:22px}
@@ -266,12 +286,16 @@ footer p{margin:0 0 8px}
 <div class="bar">Exame de código · Categoria B · <b>Português de Portugal</b></div>
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-top">
-      <div class="brand" aria-label="Código Sem Complicações">
+  <div class="topnav"><div class="wrap topnav-in">
+    <div class="brand" aria-label="Código Sem Complicações">
         <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 29C8 18 18 9 38 3" stroke="#f6c21b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 29C15 21 23 14 38 9" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg>
         <span>CÓDIGO SEM<b>COMPLICAÇÕES</b></span>
       </div>
+    <a class="mini-cta comprar" href="#comprar">Comprar · 12,90 €</a>
+  </div></div>
+  <div class="wrap hero-grid">
+    <div class="hero-top">
+
       <div class="tags"><span class="tag">50 mapas visuais</span><span class="tag">+ 3 bónus</span><span class="tag">PDF · acesso imediato</span></div>
       <h1>O código da estrada em <em>50 mapas visuais</em>, um tema por página.</h1>
     </div>
@@ -415,6 +439,27 @@ footer p{margin:0 0 8px}
   </div>
 </section>
 
+<section id="area" class="area-sec">
+  <div class="wrap">
+    <span class="kicker">Área de membros</span>
+    <h2>Estuda no telemóvel, como numa app.</h2>
+    <p class="lead">Além dos PDFs, tens uma área de membros só tua: entras com o email da compra, sem palavras-passe.</p>
+    <div class="phones">
+      <figure class="phone"><img src="img/area-inicio.webp" width="780" height="1560" loading="lazy" alt="Início da área de membros com o progresso de estudo e os dias que faltam para o exame"></figure>
+      <figure class="phone"><img src="img/area-mapa.webp" width="780" height="1560" loading="lazy" alt="Um mapa aberto na área de membros, com os botões para marcar como estudado"></figure>
+      <figure class="phone"><img src="img/area-biblioteca.webp" width="780" height="1560" loading="lazy" alt="Biblioteca da área de membros com os mapas e os bónus"></figure>
+    </div>
+    <ul class="feats">
+      <li><b>Vês o teu progresso</b><span>Marcas cada mapa como estudado e sabes sempre quanto falta.</span></li>
+      <li><b>Plano até ao exame</b><span>Pões a data do exame e a área diz-te o que estudar em cada dia.</span></li>
+      <li><b>Favoritos</b><span>Guardas os mapas que te custam mais para rever na véspera.</span></li>
+      <li><b>Mapas em ecrã inteiro</b><span>Com zoom, para leres tudo bem no telemóvel.</span></li>
+      <li><b>Onde estás a errar?</b><span>Vais direto ao mapa do tema em que falhas.</span></li>
+      <li><b>PDFs para imprimir</b><span>Tudo também em PDF, para estudares em papel se preferires.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap">
     <span class="kicker">Para quem é</span>
@@ -484,7 +529,7 @@ footer p{margin:0 0 8px}
     <h2>Começas a estudar em minutos.</h2>
     <ol class="how">
       <li><b>Pagas em segurança</b><span>No checkout, com cartão ou MB WAY.</span></li>
-      <li><b>Recebes um email</b><span>Logo a seguir, com o link para descarregar os PDFs.</span></li>
+      <li><b>Recebes um email</b><span>Logo a seguir, com os PDFs e o link da tua área de membros.</span></li>
       <li><b>Abres onde quiseres</b><span>Telemóvel, tablet ou computador.</span></li>
       <li><b>Estudas ou imprimes</b><span>Segue o Plano de 14 Dias ou vai direto aos teus erros.</span></li>
     </ol>
@@ -502,7 +547,7 @@ footer p{margin:0 0 8px}
       <details><summary>Como posso pagar?</summary><p>Com cartão de débito ou crédito, ou com MB WAY. O pagamento é feito num checkout seguro, processado pelo Stripe através da plataforma Payhip. Não guardamos os dados do teu cartão.</p></details>
       <details><summary>Posso imprimir os mapas?</summary><p>Sim. Os PDF estão pensados para A4 e podes imprimir os mapas e os Cartões de Revisão para estudar em papel ou levar contigo.</p></details>
       <details><summary>O acesso tem prazo?</summary><p>Não. Pagas uma vez e os ficheiros são teus: podes guardá-los no telemóvel ou no computador e voltar a eles sempre que quiseres. Não há mensalidades.</p></details>
-      <details><summary>Como recebo o material?</summary><p>Logo após o pagamento recebes um email com o link para descarregar os PDFs. Se não o vires, procura na pasta de spam ou promoções.</p></details>
+      <details><summary>Como recebo o material?</summary><p>Logo após o pagamento recebes um email com os PDFs e o link da área de membros, onde entras com o email da compra. Se não o vires, procura na pasta de spam ou promoções.</p></details>
       <details><summary>Garantem que passo no exame?</summary><p>Não, e desconfia de quem garanta. O que os mapas fazem é organizar a matéria de forma visual e mostrar-te onde estás a falhar. O resultado depende do teu estudo.</p></details>
       <details><summary>E se não gostar?</summary><p>Tens 7 dias de garantia. Envia-nos um email para <a href="mailto:codigosemcomplicacoes@gmail.com">codigosemcomplicacoes@gmail.com</a> nesse prazo e devolvemos o valor pago.</p></details>
       <details><summary>Tenho uma dúvida. Como vos contacto?</summary><p>Escreve-nos para <a href="mailto:codigosemcomplicacoes@gmail.com">codigosemcomplicacoes@gmail.com</a>. Respondemos o mais depressa possível.</p></details>
