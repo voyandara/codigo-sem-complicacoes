@@ -63,7 +63,9 @@ p{margin:0 0 14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.05;margin-bottom:22px}
 .brand svg{width:40px;height:30px;flex:none}
 .brand span b{display:block;color:var(--yel)}
-.hero-grid{display:grid;gap:20px}
+.hero-grid{display:grid;gap:0;grid-template-areas:"top" "img" "rest"}
+.hero-top{grid-area:top}.hero-rest{grid-area:rest;padding-bottom:30px}.hero-img{grid-area:img}
+.hero .brand{margin-bottom:14px}.hero .tags{margin-bottom:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .tag{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
 .hero h1{font-size:clamp(31px,7.6vw,52px);font-weight:800;margin-bottom:14px}
@@ -74,12 +76,14 @@ p{margin:0 0 14px}
 .facts svg{width:18px;height:18px;color:var(--yel);flex:none}
 .hero .price-line{font-size:15px;color:#cfe6ec;margin-top:10px}
 .hero .price-line b{color:#fff;font-size:18px}
-.hero-img{margin:4px -16px 0;position:relative}
+.hero-img{margin:2px -16px 18px;position:relative}
 .hero-img img{width:100%;border-radius:0}
 @media(min-width:900px){
   .hero{padding:40px 0 0}
-  .hero-grid{grid-template-columns:1.02fr 1fr;align-items:center;gap:36px}
-  .hero-img{margin:0 0 40px}
+  .hero-grid{grid-template-columns:1.02fr 1fr;grid-template-areas:"top img" "rest img";column-gap:36px;align-items:end}
+  .hero-rest{align-self:start;padding-bottom:40px}
+  .hero-img{margin:0 0 40px;align-self:center}
+  .hero .brand{margin-bottom:22px}
   .hero-img img{border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 }
 
@@ -233,7 +237,12 @@ footer p{margin:0 0 8px}
 .bump-bg.on{display:flex}
 .bump{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
 @media(min-width:700px){.bump-bg{align-items:center}.bump{border-radius:20px;padding:26px}}
-.bump h3{font-size:20px;color:var(--teal);margin:0 0 4px}
+.bump h3{font-size:20px;color:var(--teal);margin:0 0 6px;line-height:1.25}
+.b-item .sim{font-size:13px;font-weight:700;color:#a07a00;margin-top:2px}
+.b-item.on .sim{color:var(--ok)}
+.b-item.on .sim::before{content:"✓ "}
+.b-kick{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#c99a06;margin:0 0 4px}
+.b-item em{font-style:normal;font-weight:600;color:var(--teal-3)}
 .bump .sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
 .b-item{display:grid;grid-template-columns:28px 64px 1fr;gap:12px;align-items:center;padding:12px;border:2px dashed #e7b80f;background:#fffbea;border-radius:14px;margin-bottom:10px;cursor:pointer}
 .b-item.on{border-style:solid;border-color:var(--ok);background:#f2faf5}
@@ -258,13 +267,15 @@ footer p{margin:0 0 8px}
 
 <header class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-top">
       <div class="brand" aria-label="Código Sem Complicações">
         <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 29C8 18 18 9 38 3" stroke="#f6c21b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 29C15 21 23 14 38 9" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg>
         <span>CÓDIGO SEM<b>COMPLICAÇÕES</b></span>
       </div>
       <div class="tags"><span class="tag">50 mapas visuais</span><span class="tag">+ 3 bónus</span><span class="tag">PDF · acesso imediato</span></div>
       <h1>O código da estrada em <em>50 mapas visuais</em>, um tema por página.</h1>
+    </div>
+    <div class="hero-rest">
       <p class="sub">Para quem vai fazer a prova teórica da carta (categoria B) e quer perceber as regras de uma vez, em vez de decorar páginas de manual.</p>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exemplo prático em cada mapa</li>
@@ -527,12 +538,13 @@ footer p{margin:0 0 8px}
 <div class="bump-bg" id="bump" role="dialog" aria-modal="true" aria-labelledby="bump-t">
   <div class="bump">
     <button class="b-x" id="bump-x" aria-label="Fechar">×</button>
-    <h3 id="bump-t">Antes de pagar: queres juntar algum extra?</h3>
-    <p class="sub">Só nesta compra, cada extra fica a 4,90 € em vez de 5,90 €. É opcional.</p>
+    <p class="b-kick">Último passo antes do pagamento</p>
+    <h3 id="bump-t">Não deixes que um sinal trocado ou os nervos da prova te custem a carta.</h3>
+    <p class="sub">Junta já os extras por <b>4,90 € cada</b> em vez de 5,90 €. Este preço só existe aqui, junto com a compra dos mapas.</p>
     <label class="b-item" for="bx1"><input type="checkbox" id="bx1" value="fdx6l"><img src="img/extra1.webp" alt="" width="64" height="96">
-      <div><b>Os Sinais que Mais Confundem</b><span>10 fichas com os pares de sinais que mais se trocam no exame, lado a lado.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div></div></label>
+      <div><b>Trocas o STOP com a cedência? O 50 vermelho com o azul?</b><span>São os sinais que mais apanham candidatos. <em>Os Sinais que Mais Confundem</em>: 10 pares lado a lado, com o truque para nunca mais os trocares.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div><div class="sim">Sim, quero juntar</div></div></label>
     <label class="b-item" for="bx2"><input type="checkbox" id="bx2" value="gQ0qN"><img src="img/extra2.webp" alt="" width="64" height="96">
-      <div><b>Mapa da Prova Prática</b><span>10 mapas para a prova de condução: verificações, manobras, erros que reprovam e o dia da prova.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div></div></label>
+      <div><b>Passas no código… e a prova de condução?</b><span>O <em>Mapa da Prova Prática</em>: 10 mapas com o que o examinador quer ver, as manobras passo a passo e os erros que reprovam logo.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div><div class="sim">Sim, quero juntar</div></div></label>
     <div class="b-tot"><span>Total a pagar</span><b id="bump-total">12,90 €</b></div>
     <a class="btn" id="bump-ir" href="https://payhip.com/buy?link=vl2Wz" style="width:100%">Continuar para o pagamento
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -570,6 +582,7 @@ if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
     });
     var url = 'https://payhip.com/buy?s=1' + links.map(function (l) { return '&cart_links[]=' + l + '&qty[' + l + ']=1'; }).join('') + (utm ? '&' + utm : '');
     ir.href = url; tot.textContent = euros(total);
+    ir.firstChild.nodeValue = (links.length > 1 ? 'Continuar para o pagamento' : 'Continuar só com os 50 mapas') + ' ';
     return total;
   }
   caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
@@ -583,7 +596,8 @@ if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
     e.preventDefault();
     ultimo = a; atualizar();
     bg.classList.add('on'); document.body.style.overflow = 'hidden';
-    ir.focus();
+    document.getElementById('bump-x').focus({ preventScroll: true });
+    bg.querySelector('.bump').scrollTop = 0;
   });
   ir.addEventListener('click', function () {
     var total = atualizar();
