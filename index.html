@@ -227,6 +227,27 @@ footer p{margin:0 0 8px}
 .lb .pv{left:10px;top:50%;transform:translateY(-50%)}
 .lb .nx{right:10px;top:50%;transform:translateY(-50%)}
 
+
+/* passo dos extras antes do pagamento */
+.bump-bg{position:fixed;inset:0;z-index:70;background:rgba(5,30,38,.6);display:none;align-items:flex-end;justify-content:center}
+.bump-bg.on{display:flex}
+.bump{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+@media(min-width:700px){.bump-bg{align-items:center}.bump{border-radius:20px;padding:26px}}
+.bump h3{font-size:20px;color:var(--teal);margin:0 0 4px}
+.bump .sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.b-item{display:grid;grid-template-columns:28px 64px 1fr;gap:12px;align-items:center;padding:12px;border:2px dashed #e7b80f;background:#fffbea;border-radius:14px;margin-bottom:10px;cursor:pointer}
+.b-item.on{border-style:solid;border-color:var(--ok);background:#f2faf5}
+.b-item input{width:24px;height:24px;accent-color:var(--ok);margin:0}
+.b-item img{width:64px;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.b-item b{display:block;color:var(--teal-3);font-size:15px;line-height:1.25}
+.b-item span{display:block;font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.b-item .pr{margin-top:5px;font-size:14px;color:var(--ink)}
+.b-item .pr s{color:var(--mut);margin-right:4px}
+.b-item .pr strong{color:var(--ok)}
+.b-tot{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;font-weight:700}
+.b-tot span{color:var(--mut);font-weight:500;font-size:14px}
+.b-tot b{font-size:22px;color:var(--teal)}
+.b-x{position:sticky;top:0;float:right;border:0;background:#eef5f7;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;margin:-6px -4px 0 8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:900px){section{padding:84px 0}}
 </style>
@@ -503,6 +524,22 @@ footer p{margin:0 0 8px}
   <a class="btn comprar" href="#comprar">Quero os 50 mapas</a>
 </div>
 
+<div class="bump-bg" id="bump" role="dialog" aria-modal="true" aria-labelledby="bump-t">
+  <div class="bump">
+    <button class="b-x" id="bump-x" aria-label="Fechar">×</button>
+    <h3 id="bump-t">Antes de pagar: queres juntar algum extra?</h3>
+    <p class="sub">Só nesta compra, cada extra fica a 4,90 € em vez de 5,90 €. É opcional.</p>
+    <label class="b-item" for="bx1"><input type="checkbox" id="bx1" value="fdx6l"><img src="img/extra1.webp" alt="" width="64" height="96">
+      <div><b>Os Sinais que Mais Confundem</b><span>10 fichas com os pares de sinais que mais se trocam no exame, lado a lado.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div></div></label>
+    <label class="b-item" for="bx2"><input type="checkbox" id="bx2" value="gQ0qN"><img src="img/extra2.webp" alt="" width="64" height="96">
+      <div><b>Mapa da Prova Prática</b><span>10 mapas para a prova de condução: verificações, manobras, erros que reprovam e o dia da prova.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div></div></label>
+    <div class="b-tot"><span>Total a pagar</span><b id="bump-total">12,90 €</b></div>
+    <a class="btn" id="bump-ir" href="https://payhip.com/buy?link=vl2Wz" style="width:100%">Continuar para o pagamento
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <p class="note">Pagamento seguro · cartão ou MB WAY</p>
+  </div>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Mapa ampliado">
   <button class="x" aria-label="Fechar">×</button>
   <button class="pv" aria-label="Mapa anterior">‹</button>
@@ -516,15 +553,42 @@ var CHECKOUT = 'https://payhip.com/buy?link=vl2Wz';
 if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
   a.href = CHECKOUT + location.search.replace(/^\?/, '&');
 });
-// InitiateCheckout uma vez por visita, ao clicar em comprar
+// Passo dos extras (order bumps) antes do checkout: abre ao clicar em qualquer botão de compra.
+// Os extras escolhidos vão juntos para o carrinho do Payhip, onde o desconto (17% sobre 5,90 €) é aplicado.
 (function () {
-  var enviado = false;
+  var PRINCIPAL = 'vl2Wz';
+  var bg = document.getElementById('bump'), ir = document.getElementById('bump-ir'), tot = document.getElementById('bump-total');
+  var caixas = [document.getElementById('bx1'), document.getElementById('bx2')];
+  var utm = location.search.replace(/^\?/, '');
+  var enviado = false, ultimo = null;
+  function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+  function atualizar() {
+    var links = [PRINCIPAL], total = 12.90;
+    caixas.forEach(function (c) {
+      c.closest('.b-item').classList.toggle('on', c.checked);
+      if (c.checked) { links.push(c.value); total += 4.90; }
+    });
+    var url = 'https://payhip.com/buy?s=1' + links.map(function (l) { return '&cart_links[]=' + l + '&qty[' + l + ']=1'; }).join('') + (utm ? '&' + utm : '');
+    ir.href = url; tot.textContent = euros(total);
+    return total;
+  }
+  caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
+  function fechar() { bg.classList.remove('on'); document.body.style.overflow = ''; if (ultimo) ultimo.focus(); }
+  document.getElementById('bump-x').onclick = fechar;
+  bg.addEventListener('click', function (e) { if (e.target === bg) fechar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.classList.contains('on')) fechar(); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.comprar');
-    if (!a || enviado || !CHECKOUT) return;
-    enviado = true;
-    if (window.fbq) fbq('track', 'InitiateCheckout', { value: 12.90, currency: 'EUR', content_name: 'Código Sem Complicações' });
-  }, true);
+    if (!a || !CHECKOUT) return;
+    e.preventDefault();
+    ultimo = a; atualizar();
+    bg.classList.add('on'); document.body.style.overflow = 'hidden';
+    ir.focus();
+  });
+  ir.addEventListener('click', function () {
+    var total = atualizar();
+    if (!enviado && window.fbq) { enviado = true; fbq('track', 'InitiateCheckout', { value: +total.toFixed(2), currency: 'EUR', content_name: 'Código Sem Complicações' }); }
+  });
 })();
 
 // galeria
