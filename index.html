@@ -291,7 +291,7 @@ footer p{margin:0 0 8px}
         <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 29C8 18 18 9 38 3" stroke="#f6c21b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 29C15 21 23 14 38 9" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg>
         <span>CÓDIGO SEM<b>COMPLICAÇÕES</b></span>
       </div>
-    <a class="mini-cta comprar" href="#comprar">Comprar · 12,90 €</a>
+    <a class="mini-cta ir-oferta" href="#comprar">Comprar</a>
   </div></div>
   <div class="wrap hero-grid">
     <div class="hero-top">
@@ -306,7 +306,7 @@ footer p{margin:0 0 8px}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pergunta tipo exame</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Base legal indicada</li>
       </ul>
-      <a class="btn comprar" href="#comprar">Quero os 50 mapas
+      <a class="btn ir-oferta" href="#comprar">Quero os 50 mapas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       <p class="price-line"><b>12,90 €</b> · pagamento único · cartão ou MB WAY</p>
     </div>
@@ -368,7 +368,7 @@ footer p{margin:0 0 8px}
       <button data-i="8" aria-label="Ampliar mapa 46, Estacionar bem"><img src="img/mapa46-p.webp" width="360" height="509" loading="lazy" alt="Mapa 46: Estacionar bem"></button>
     </div>
     <p class="hint">Toca num mapa para o ver em grande.</p>
-    <div class="mid-cta"><a class="btn comprar" href="#comprar">Quero ver os 50 mapas
+    <div class="mid-cta"><a class="btn ir-oferta" href="#comprar">Quero ver os 50 mapas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
@@ -433,9 +433,9 @@ footer p{margin:0 0 8px}
       <div class="b-card"><img src="img/bonus3.webp" width="480" height="720" loading="lazy" alt="Capa do Bónus 3, Plano de 14 Dias">
         <div><span class="lbl">BÓNUS 3</span><h3>Plano de 14 Dias</h3><p>O que estudar em cada dia até ao exame, com a lista para a véspera.</p></div></div>
     </div>
-    <div class="mid-cta"><a class="btn comprar" href="#comprar">Quero os mapas e os 3 bónus
+    <div class="mid-cta"><a class="btn ir-oferta" href="#comprar">Quero os mapas e os 3 bónus
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-      <p class="note">12,90 € · pagamento único · cartão ou MB WAY</p></div>
+      <p class="note">Pagamento único · acesso imediato</p></div>
   </div>
 </section>
 
@@ -558,8 +558,8 @@ footer p{margin:0 0 8px}
 <section class="closing">
   <div class="wrap">
     <h2>Estuda o código com mapas, não com páginas de texto.</h2>
-    <p>50 mapas visuais e 3 bónus por 12,90 €, com 7 dias de garantia.</p>
-    <a class="btn comprar" href="#comprar">Quero os 50 mapas
+    <p>50 mapas visuais e 3 bónus, com 7 dias de garantia.</p>
+    <a class="btn ir-oferta" href="#comprar">Quero os 50 mapas
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
@@ -576,8 +576,8 @@ footer p{margin:0 0 8px}
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p">12,90 €<small>3 bónus incluídos</small></div>
-  <a class="btn comprar" href="#comprar">Quero os 50 mapas</a>
+  <div class="p">50 mapas<small>+ 3 bónus incluídos</small></div>
+  <a class="btn ir-oferta" href="#comprar">Quero os 50 mapas</a>
 </div>
 
 <div class="bump-bg" id="bump" role="dialog" aria-modal="true" aria-labelledby="bump-t">
@@ -649,6 +649,16 @@ if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
     if (!enviado && window.fbq) { enviado = true; fbq('track', 'InitiateCheckout', { value: +total.toFixed(2), currency: 'EUR', content_name: 'Código Sem Complicações' }); }
   });
 })();
+
+// botões ao longo da página levam primeiro à caixa da oferta (onde está o preço, os bónus e a garantia)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.ir-oferta');
+  if (!a) return;
+  e.preventDefault();
+  var o = document.getElementById('comprar');
+  o.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  var b = o.querySelector('a.comprar'); if (b) setTimeout(function () { b.focus({ preventScroll: true }); }, 700);
+});
 
 // galeria
 (function () {
