@@ -83,6 +83,20 @@ p{margin:0 0 14px}
   .hero-img img{border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 }
 
+/* feito para Portugal */
+.pt{padding:22px 0;background:#fff;border-bottom:1px solid var(--line)}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
+.badges li{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--bg-2);font-weight:600;font-size:14px;line-height:1.3;color:var(--teal-3)}
+.badges svg{flex:none;width:28px;height:28px}
+@media(min-width:900px){.badges{grid-template-columns:repeat(4,1fr)}.badges li{font-size:15px}}
+.mid-cta{margin-top:26px;text-align:center}
+/* cartões de público */
+.aud{display:grid;gap:12px;margin:22px 0 26px}
+.aud > div{padding:18px;border-radius:var(--r);background:#fff;border:1px solid var(--line);border-top:4px solid var(--yel)}
+.aud h3{color:var(--teal);margin-bottom:6px}
+.aud p{margin:0;color:var(--mut);font-size:15px}
+@media(min-width:760px){.aud{grid-template-columns:repeat(3,1fr)}}
+
 /* problema */
 .pains{display:grid;gap:12px;margin-top:22px}
 .pain{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:var(--r);background:var(--bg-2)}
@@ -238,7 +252,7 @@ footer p{margin:0 0 8px}
       </ul>
       <a class="btn comprar" href="#comprar">Quero os 50 mapas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-      <p class="price-line"><b>12,90 €</b> · pagamento único · sem mensalidades</p>
+      <p class="price-line"><b>12,90 €</b> · pagamento único · cartão ou MB WAY</p>
     </div>
     <div class="hero-img">
       <img src="img/mockup.webp" width="1100" height="826" alt="Código Sem Complicações: livro dos 50 mapas visuais com os 3 bónus, num tablet e num telemóvel" fetchpriority="high">
@@ -247,6 +261,17 @@ footer p{margin:0 0 8px}
 </header>
 
 <main>
+
+<section class="pt" aria-label="Feito para Portugal">
+  <div class="wrap">
+    <ul class="badges">
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0d4b5c"/><path d="M8 14.5l4 4 8-9" stroke="#f6c21b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Português de Portugal</li>
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0d4b5c"/><path d="M8 14.5l4 4 8-9" stroke="#f6c21b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Código da Estrada português</li>
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0d4b5c"/><path d="M8 14.5l4 4 8-9" stroke="#f6c21b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Base legal em cada mapa</li>
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0d4b5c"/><path d="M8 14.5l4 4 8-9" stroke="#f6c21b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Carta de ligeiros (categoria B)</li>
+    </ul>
+  </div>
+</section>
 
 <section class="problem">
   <div class="wrap">
@@ -287,6 +312,8 @@ footer p{margin:0 0 8px}
       <button data-i="8" aria-label="Ampliar mapa 46, Estacionar bem"><img src="img/mapa46-p.webp" width="360" height="509" loading="lazy" alt="Mapa 46: Estacionar bem"></button>
     </div>
     <p class="hint">Toca num mapa para o ver em grande.</p>
+    <div class="mid-cta"><a class="btn comprar" href="#comprar">Quero ver os 50 mapas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -350,6 +377,9 @@ footer p{margin:0 0 8px}
       <div class="b-card"><img src="img/bonus3.webp" width="480" height="720" loading="lazy" alt="Capa do Bónus 3, Plano de 14 Dias">
         <div><span class="lbl">BÓNUS 3</span><h3>Plano de 14 Dias</h3><p>O que estudar em cada dia até ao exame, com a lista para a véspera.</p></div></div>
     </div>
+    <div class="mid-cta"><a class="btn comprar" href="#comprar">Quero os mapas e os 3 bónus
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <p class="note">12,90 € · pagamento único · cartão ou MB WAY</p></div>
   </div>
 </section>
 
@@ -357,6 +387,11 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <span class="kicker">Para quem é</span>
     <h2>Feito para a prova teórica em Portugal.</h2>
+    <div class="aud">
+      <div><h3>Estás a estudar para o código</h3><p>Tens a matéria toda num só sítio, organizada por temas, para estudares e reveres sem te perderes no manual.</p></div>
+      <div><h3>Já chumbaste ou falhas sempre nas mesmas</h3><p>A secção "Onde estás a errar?" leva-te direto ao mapa do tema em que estás a falhar.</p></div>
+      <div><h3>És mãe ou pai de quem vai tirar a carta</h3><p>Uma forma simples de ajudares o teu filho ou a tua filha a estudar, e de fazerem perguntas um ao outro em casa.</p></div>
+    </div>
     <div class="who">
       <div class="yes">
         <h3>É para ti se…</h3>
@@ -394,7 +429,7 @@ footer p{margin:0 0 8px}
       <div class="o-price"><div class="v">12,90<small> €</small></div><div class="t">Pagamento único · acesso imediato · sem mensalidades</div></div>
       <a class="btn comprar" href="#comprar" style="width:100%">Quero os 50 mapas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>Pagamento seguro · recebes os ficheiros por email</div>
+      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>Pagamento seguro · cartão ou MB WAY · recebes os ficheiros por email</div>
     </div>
   </div>
 </section>
@@ -416,7 +451,7 @@ footer p{margin:0 0 8px}
     <span class="kicker">Depois de comprares</span>
     <h2>Começas a estudar em minutos.</h2>
     <ol class="how">
-      <li><b>Pagas em segurança</b><span>No checkout, com o teu cartão.</span></li>
+      <li><b>Pagas em segurança</b><span>No checkout, com cartão ou MB WAY.</span></li>
       <li><b>Recebes um email</b><span>Logo a seguir, com o link para descarregar os PDFs.</span></li>
       <li><b>Abres onde quiseres</b><span>Telemóvel, tablet ou computador.</span></li>
       <li><b>Estudas ou imprimes</b><span>Segue o Plano de 14 Dias ou vai direto aos teus erros.</span></li>
@@ -432,6 +467,9 @@ footer p{margin:0 0 8px}
       <details><summary>Substitui a escola de condução?</summary><p>Não. Os mapas são um material de estudo para te ajudar a perceber e rever a matéria da prova teórica. As aulas e os testes da tua escola continuam a ser essenciais.</p></details>
       <details><summary>Serve para que categoria?</summary><p>Para a categoria B (ligeiros). Muitas regras são comuns a outras categorias, mas os exemplos e as perguntas foram pensados para a carta de ligeiros.</p></details>
       <details><summary>É um livro físico?</summary><p>Não, é digital. Recebes ficheiros PDF que podes abrir no telemóvel, tablet ou computador, e imprimir se preferires estudar em papel.</p></details>
+      <details><summary>Como posso pagar?</summary><p>Com cartão de débito ou crédito, ou com MB WAY. O pagamento é feito num checkout seguro, processado pelo Stripe através da plataforma Payhip. Não guardamos os dados do teu cartão.</p></details>
+      <details><summary>Posso imprimir os mapas?</summary><p>Sim. Os PDF estão pensados para A4 e podes imprimir os mapas e os Cartões de Revisão para estudar em papel ou levar contigo.</p></details>
+      <details><summary>O acesso tem prazo?</summary><p>Não. Pagas uma vez e os ficheiros são teus: podes guardá-los no telemóvel ou no computador e voltar a eles sempre que quiseres. Não há mensalidades.</p></details>
       <details><summary>Como recebo o material?</summary><p>Logo após o pagamento recebes um email com o link para descarregar os PDFs. Se não o vires, procura na pasta de spam ou promoções.</p></details>
       <details><summary>Garantem que passo no exame?</summary><p>Não, e desconfia de quem garanta. O que os mapas fazem é organizar a matéria de forma visual e mostrar-te onde estás a falhar. O resultado depende do teu estudo.</p></details>
       <details><summary>E se não gostar?</summary><p>Tens 7 dias de garantia. Envia-nos um email nesse prazo e devolvemos o valor pago.</p></details>
