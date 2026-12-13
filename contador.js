@@ -5,6 +5,19 @@
   var TZ = 'Europe/Lisbon';
   var q = new URLSearchParams(location.search);
   var anuncio = q.get('ad_id') || q.get('utm_id') || '';
+  // origem da visita (UTMs e site de onde veio), guardada na sessão para o clique no pagamento
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var utm = {};
+  try { utm = JSON.parse(sessionStorage.getItem('csc_utm') || '{}') || {}; } catch (e) { utm = {}; }
+  if (q.get('utm_source')) { utm = {}; UTM.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 120); }); }
+  var ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { ref = ''; }
+  if (ref === location.hostname) ref = '';
+  try {
+    if (ref && !sessionStorage.getItem('csc_ref')) sessionStorage.setItem('csc_ref', ref);
+    ref = sessionStorage.getItem('csc_ref') || ref;
+    sessionStorage.setItem('csc_utm', JSON.stringify(utm));
+  } catch (e) { /* sem sessionStorage */ }
   function enviar(dados) {
     dados.tz = TZ;
     if (anuncio && dados.tipo !== 'secao') dados.anuncio = anuncio;
@@ -20,7 +33,7 @@
   var clicou = false;
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest && ev.target.closest('a[href*="payhip.com/buy"]');
-    if (a && !clicou) { clicou = true; enviar({ tipo: 'clique' }); }
+    if (a && !clicou) { clicou = true; var tt = document.getElementById('bump-total'); var total = tt ? parseFloat(tt.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) : null; enviar({ tipo: 'clique', utm: utm, ref: ref, total: total }); }
   }, true);
 
   // secções vistas (cada uma conta uma vez por visita)
