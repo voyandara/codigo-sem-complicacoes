@@ -25,7 +25,7 @@ fbq('track', 'ViewContent', {content_name: 'Código Sem Complicações', content
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1125131223888517&ev=PageView&noscript=1"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=optional" rel="stylesheet">
 <style>
 :root{
   --teal:#0d4b5c; --teal-2:#14657a; --teal-3:#0a3a47;
@@ -88,6 +88,9 @@ p{margin:0 0 14px}
 .hero .price-line b{color:#fff;font-size:18px}
 .hero-img{margin:2px -16px 18px;position:relative}
 .hero-img img{width:100%;border-radius:0}
+.hero .price-line .gar{font-size:15px;color:var(--yel)}
+.antes-depois{margin:22px auto 0;border-radius:var(--r);max-width:480px;width:100%}
+.o-sum{text-align:center;font-weight:700;color:var(--teal);margin:14px 0 4px;font-size:15.5px;line-height:1.4}
 @media(min-width:900px){
   .hero{padding:40px 0 0}
   .hero-grid{grid-template-columns:1.02fr 1fr;grid-template-areas:"top img" "rest img";column-gap:36px;align-items:end}
@@ -296,7 +299,7 @@ footer p{margin:0 0 8px}
         <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 29C8 18 18 9 38 3" stroke="#f6c21b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 29C15 21 23 14 38 9" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg>
         <span>CÓDIGO SEM<b>COMPLICAÇÕES</b></span>
       </div>
-    <a class="mini-cta ir-oferta" href="#comprar">Comprar</a>
+    <a class="mini-cta ir-oferta" href="#comprar">Comprar · 12,90 €</a>
   </div></div>
   <div class="wrap hero-grid">
     <div class="hero-top">
@@ -313,10 +316,10 @@ footer p{margin:0 0 8px}
       </ul>
       <a class="btn ir-oferta" href="#comprar">Quero os 50 mapas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-      <p class="price-line"><b>12,90 €</b> · pagamento único · cartão ou MB WAY</p>
+      <p class="price-line"><b>12,90 €</b> · pagamento único · cartão ou MB WAY · <b class="gar">7 dias de garantia</b></p>
     </div>
     <div class="hero-img">
-      <img src="img/mockup.webp" width="1100" height="826" alt="Código Sem Complicações: livro dos 50 mapas visuais com os 3 bónus, num tablet e num telemóvel" fetchpriority="high">
+      <img src="img/mockup-800.webp" srcset="img/mockup-800.webp 800w, img/mockup.webp 1100w" sizes="(min-width:900px) 520px, 100vw" width="1100" height="826" alt="Código Sem Complicações: livro dos 50 mapas visuais com os 3 bónus, num tablet e num telemóvel" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -353,6 +356,7 @@ footer p{margin:0 0 8px}
       </div>
     </div>
     <p class="turn">O problema não és tu. O manual dá-te texto corrido; o exame pede que <b>reconheças a situação</b> em segundos. Foi para isso que fizemos os mapas.</p>
+    <img class="antes-depois" src="img/antes-depois.webp" width="720" height="872" loading="lazy" alt="Antes: ler o código três vezes e continuar a errar. Depois: cada tema numa página, com exemplo e pergunta.">
   </div>
 </section>
 
@@ -501,6 +505,7 @@ footer p{margin:0 0 8px}
     <h2 style="text-align:center">Tudo o que recebes</h2>
     <div class="o-card">
       <img src="img/mockup.webp" width="1100" height="826" loading="lazy" alt="Os 50 mapas e os 3 bónus">
+      <p class="o-sum">50 mapas + 100 perguntas + 60 cartões + plano de 14 dias</p>
       <ul class="o-list">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>50 mapas visuais</b> do código da estrada, categoria B</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Secção "Onde estás a errar?" e treino guiado</span></li>
