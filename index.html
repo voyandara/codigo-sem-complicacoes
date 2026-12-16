@@ -629,7 +629,7 @@ if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
   var bg = document.getElementById('bump'), ir = document.getElementById('bump-ir'), tot = document.getElementById('bump-total');
   var caixas = [document.getElementById('bx1'), document.getElementById('bx2')];
   var utm = location.search.replace(/^\?/, '');
-  var enviado = false, ultimo = null;
+  var ultimo = null;
   function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
   function atualizar() {
     var links = [PRINCIPAL], total = 12.90;
@@ -657,8 +657,8 @@ if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
     bg.querySelector('.bump').scrollTop = 0;
   });
   ir.addEventListener('click', function () {
-    var total = atualizar();
-    if (!enviado && window.fbq) { enviado = true; fbq('track', 'InitiateCheckout', { value: +total.toFixed(2), currency: 'EUR', content_name: 'Código Sem Complicações' }); }
+    // A Payhip envia InitiateCheckout ao abrir o checkout, com o carrinho final.
+    atualizar();
   });
 })();
 
