@@ -5,18 +5,20 @@
   var TZ = 'Europe/Lisbon';
   var q = new URLSearchParams(location.search);
   var anuncio = q.get('ad_id') || q.get('utm_id') || '';
-  // origem da visita (UTMs e site de onde veio), guardada na sessão para o clique no pagamento
+  // origem da visita (UTMs e site de onde veio), mantida nesta página para o clique no pagamento
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
   var utm = {};
-  try { utm = JSON.parse(sessionStorage.getItem('csc_utm') || '{}') || {}; } catch (e) { utm = {}; }
-  if (q.get('utm_source')) { utm = {}; UTM.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 120); }); }
+  if (anuncio && /^[0-9]{5,25}$/.test(anuncio)) {
+    utm = {utm_source:'meta',utm_medium:'paid_social'};
+    ['utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) utm[k]=q.get(k).slice(0,120); });
+  } else if (q.get('utm_source')) { utm = {}; UTM.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 120); }); }
+  else utm = {};
   var ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { ref = ''; }
   if (ref === location.hostname) ref = '';
   try {
     if (ref && !sessionStorage.getItem('csc_ref')) sessionStorage.setItem('csc_ref', ref);
     ref = sessionStorage.getItem('csc_ref') || ref;
-    sessionStorage.setItem('csc_utm', JSON.stringify(utm));
   } catch (e) { /* sem sessionStorage */ }
   function enviar(dados) {
     dados.tz = TZ;
@@ -27,7 +29,7 @@
     } catch (e) { /* segue para o fetch */ }
     try { fetch(API, { method: 'POST', body: corpo, keepalive: true, mode: 'cors' }); } catch (e) { /* ignora */ }
   }
-  enviar({ tipo: 'visita' });
+  enviar({ tipo: 'visita', utm: utm });
   // Uma abertura e uma saída para a Payhip por carregamento da página.
   // O botão inicial também aponta para a Payhip, mas apenas abre os extras.
   var abriu = false, clicou = false;
