@@ -28,13 +28,28 @@
     try { fetch(API, { method: 'POST', body: corpo, keepalive: true, mode: 'cors' }); } catch (e) { /* ignora */ }
   }
   enviar({ tipo: 'visita' });
-
-  // clique em comprar (uma vez por visita)
-  var clicou = false;
+  // Uma abertura e uma saída para a Payhip por carregamento da página.
+  // O botão inicial também aponta para a Payhip, mas apenas abre os extras.
+  var abriu = false, clicou = false;
   document.addEventListener('click', function (ev) {
-    var a = ev.target && ev.target.closest && ev.target.closest('a[href*="payhip.com/buy"]');
-    if (a && !clicou) { clicou = true; var tt = document.getElementById('bump-total'); var total = tt ? parseFloat(tt.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) : null; enviar({ tipo: 'clique', utm: utm, ref: ref, total: total }); }
-  }, true);
+    var alvo = ev.target;
+    if (!alvo || !alvo.closest) return;
+    if (alvo.closest('a.comprar')) {
+      var modal = document.getElementById('bump');
+      if (!abriu && modal && modal.classList.contains('on')) {
+        abriu = true;
+        enviar({ tipo: 'secao', secao: '10-extras-abertos' });
+      }
+      return;
+    }
+    if (ev.defaultPrevented || clicou || !alvo.closest('a#bump-ir')) return;
+    // O botão já atualizou o total antes de o evento chegar ao documento.
+    var tt = document.getElementById('bump-total');
+    var valor = tt && tt.textContent.replace(/[^0-9,.]/g, '').replace(',', '.');
+    var total = Number(valor);
+    clicou = true;
+    enviar({ tipo: 'clique', utm: utm, ref: ref, total: total > 0 && isFinite(total) ? total : null });
+  });
 
   // secções vistas (cada uma conta uma vez por visita)
   var SECOES = [
