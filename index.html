@@ -293,6 +293,24 @@ footer p{margin:0 0 8px}
 .b-x{position:sticky;top:0;float:right;border:0;background:#eef5f7;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;margin:-6px -4px 0 8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:900px){section{padding:84px 0}}
+/* Estudo em papel e no telemóvel */
+#formatos-estudo{background:var(--bg-2);padding:clamp(34px,6vw,64px) 0}
+#formatos-estudo .wrap{max-width:928px}
+.formatos-intro{text-align:center;margin:0 auto 24px}
+.formatos-intro .kicker{background:var(--yel-soft);color:var(--teal);padding:5px 13px;border-radius:20px;font-size:11px;letter-spacing:.105em}
+.formatos-intro h2{margin-bottom:8px}
+.formatos-intro p{margin:0;color:var(--mut);font-size:clamp(13px,3vw,16px)}
+.formatos-grelha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4vw,20px)}
+.formato-cartao{margin:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:clamp(12px,2vw,18px);overflow:hidden}
+.formato-visual{display:grid;place-items:center;position:relative;overflow:hidden;height:clamp(170px,55vw,365px)}
+.formato-papel{background:#e1d7c7}
+.formato-papel img{position:absolute;inset:0;margin:auto;width:min(100%,290px);height:100%;min-height:0;object-fit:cover;object-position:center 52%}
+.formato-digital{background:radial-gradient(circle at center, var(--teal-2) 12%,var(--teal) 76%)}
+.formato-digital::before{content:"";position:absolute;width:60%;aspect-ratio:1;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 16px #ffffff10;pointer-events:none}
+.formato-digital img{position:absolute;inset:0;margin:auto;z-index:1;width:auto;height:91%;border:4px solid #102f39;border-radius:clamp(12px,3vw,20px);background:#102f39;box-shadow:0 8px 18px #072e3960}
+.formato-cartao figcaption{padding:10px clamp(8px,2vw,16px) 13px;font-size:clamp(11px,2.8vw,13px);line-height:1.45;color:var(--mut)}
+.formato-cartao figcaption b{display:block;color:var(--teal);margin-bottom:3px;font-size:clamp(13px,3.55vw,17px)}
+.formatos-nota{margin:16px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:center;color:var(--teal-3);font-size:clamp(11px,2.9vw,13px)}
 </style>
 </head>
 <body>
@@ -503,6 +521,27 @@ footer p{margin:0 0 8px}
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="formatos-estudo" aria-labelledby="formatos-titulo">
+  <div class="wrap">
+    <div class="formatos-intro">
+      <span class="kicker">Um tema por página</span>
+      <h2 id="formatos-titulo">Estuda em papel ou no telemóvel.</h2>
+      <p>Os mesmos mapas visuais, à tua maneira.</p>
+    </div>
+    <div class="formatos-grelha">
+      <figure class="formato-cartao">
+        <div class="formato-visual formato-papel"><img src="img/estudo-em-papel.webp" width="600" height="1065" loading="lazy" decoding="async" alt="Exemplo de estudo com os mapas impressos e encadernados"></div>
+        <figcaption><b>Em papel</b>Imprime os mapas e anota as tuas dúvidas.</figcaption>
+      </figure>
+      <figure class="formato-cartao">
+        <div class="formato-visual formato-digital"><img src="img/area-mapa.webp" width="780" height="1560" loading="lazy" decoding="async" alt="Mapa 14, Rotundas, aberto no telemóvel na área de membros"></div>
+        <figcaption><b>No telemóvel</b>Abre os mapas na tua área de membros.</figcaption>
+      </figure>
+    </div>
+    <p class="formatos-nota"><b>PDF com acesso imediato.</b> A impressão é opcional. Não há envio físico.</p>
   </div>
 </section>
 
