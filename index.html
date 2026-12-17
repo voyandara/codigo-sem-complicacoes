@@ -286,6 +286,7 @@ footer p{margin:0 0 8px}
 .refund-copy a{overflow-wrap:anywhere}
 .b-consent{display:grid;grid-template-columns:22px 1fr;align-items:start;gap:10px;font-size:14px;line-height:1.45;margin:12px 0 4px;cursor:pointer;text-align:left}
 .b-consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+.b-consent-note{margin:0 0 4px 32px;color:var(--mut);font-size:13px;line-height:1.45}
 .b-policy{display:inline-block;margin:0 0 12px 32px;font-size:14px;text-decoration:underline}
 #bump-ir[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .b-tot b{font-size:22px;color:var(--teal)}
@@ -615,9 +616,10 @@ footer p{margin:0 0 8px}
       <div><b>Passas no código… e a prova de condução?</b><span>O <em>Mapa da Prova Prática</em>: 10 mapas com o que o examinador quer ver, as manobras passo a passo e os erros que reprovam logo.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div><div class="sim">Sim, quero juntar</div></div></label>
     <div class="b-tot"><span>Total a pagar</span><b id="bump-total">12,90 €</b></div>
     <label class="b-consent" for="bump-consent">
-      <input type="checkbox" id="bump-consent">
-      <span>Aceito o acesso imediato ao conteúdo digital e reconheço que, quando o fornecimento se iniciar, perco o direito de livre resolução, nos termos da Política de Reembolso.</span>
+      <input type="checkbox" id="bump-consent" aria-describedby="bump-consent-note">
+      <span>Quero receber os materiais logo após o pagamento e compreendo a condição abaixo.</span>
     </label>
+    <p class="b-consent-note" id="bump-consent-note">Quando tiveres acesso aos ficheiros e receberes a confirmação do teu consentimento, deixa de se aplicar o direito de cancelar a compra por mudança de ideias (livre resolução). Se houver um problema com o material, os teus direitos mantêm-se.</p>
     <a class="b-policy" id="bump-policy" href="#politica-reembolso">Ler a Política de Reembolso</a>
     <a class="btn" id="bump-ir" role="link" aria-disabled="true" tabindex="0" style="width:100%">Continuar para o pagamento
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
