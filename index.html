@@ -274,6 +274,12 @@ footer p{margin:0 0 8px}
 .b-item .pr strong{color:var(--ok)}
 .b-tot{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;font-weight:700}
 .b-tot span{color:var(--mut);font-weight:500;font-size:14px}
+.refund-copy{max-width:760px}
+.refund-copy a{overflow-wrap:anywhere}
+.b-consent{display:grid;grid-template-columns:22px 1fr;align-items:start;gap:10px;font-size:14px;line-height:1.45;margin:12px 0 4px;cursor:pointer;text-align:left}
+.b-consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+.b-policy{display:inline-block;margin:0 0 12px 32px;font-size:14px;text-decoration:underline}
+#bump-ir[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .b-tot b{font-size:22px;color:var(--teal)}
 .b-x{position:sticky;top:0;float:right;border:0;background:#eef5f7;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;margin:-6px -4px 0 8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -540,8 +546,18 @@ footer p{margin:0 0 8px}
       <details><summary>Como recebo o material?</summary><p>Logo após o pagamento recebes um email com os PDFs e o link da área de membros, onde entras com o email da compra. Se não o vires, procura na pasta de spam ou promoções.</p></details>
       <details><summary>Garantem que passo no exame?</summary><p>Não, e desconfia de quem garanta. O que os mapas fazem é organizar a matéria de forma visual e mostrar-te onde estás a falhar. O resultado depende do teu estudo.</p></details>
       <details><summary>E se as regras mudarem?</summary><p>As atualizações são gratuitas. Quando revemos os mapas, a nova versão fica na tua área de membros sem pagares mais nada.</p></details>
-      <details><summary>Política de Reembolso</summary><p>Este é um produto digital de acesso e descarga imediatos. O direito de livre resolução só se perde quando o fornecimento se inicia com o seu consentimento prévio e expresso, após reconhecer que esse consentimento implica a perda desse direito, e lhe é enviada a confirmação exigida por lei.</p><p>Em caso de erro técnico que impeça o acesso ou de cobrança duplicada, contacte o suporte em <a href="mailto:codigosemcomplicacoes@gmail.com">codigosemcomplicacoes@gmail.com</a>, de preferência nos 7 dias após a compra, para podermos verificar o ocorrido e resolver o problema ou proceder ao reembolso, quando aplicável. Este prazo recomendado não limita os seus direitos legais.</p></details>
+      <details><summary>E se tiver um problema de download?</summary><p>Se o ficheiro não descarregar ou não abrir, escreve-nos para <a href="mailto:codigosemcomplicacoes@gmail.com">codigosemcomplicacoes@gmail.com</a>. Indica o e-mail usado na compra e diz-nos o que acontece quando tentas descarregar o ficheiro, para te podermos ajudar.</p></details>
       <details><summary>Tenho uma dúvida. Como vos contacto?</summary><p>Escreve-nos para <a href="mailto:codigosemcomplicacoes@gmail.com">codigosemcomplicacoes@gmail.com</a>. Respondemos o mais depressa possível.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="politica-reembolso" aria-labelledby="politica-titulo">
+  <div class="wrap">
+    <h2 id="politica-titulo" tabindex="-1">Política de Reembolso</h2>
+    <div class="refund-copy">
+      <p>Este é um produto digital de acesso e descarga imediatos. O direito de livre resolução só se perde quando o fornecimento se inicia com o seu consentimento prévio e expresso, após reconhecer que esse consentimento implica a perda desse direito, e lhe é enviada a confirmação exigida por lei.</p>
+      <p>Em caso de erro técnico que impeça o acesso ou de cobrança duplicada, contacte o suporte em <a href="mailto:codigosemcomplicacoes@gmail.com">codigosemcomplicacoes@gmail.com</a>, de preferência nos 7 dias após a compra, para podermos verificar o ocorrido e resolver o problema ou proceder ao reembolso, quando aplicável. Este prazo recomendado não limita os seus direitos legais.</p>
     </div>
   </div>
 </section>
@@ -562,6 +578,7 @@ footer p{margin:0 0 8px}
     <p>© 2026 Código Sem Complicações · Material de apoio ao estudo da prova teórica, categoria B.</p>
     <p>Este produto não é afiliado nem aprovado pelo IMT ou por qualquer escola de condução.</p>
     <p>Contacto: <a href="mailto:codigosemcomplicacoes@gmail.com" style="color:#cfe6ec">codigosemcomplicacoes@gmail.com</a></p>
+    <p><a href="#politica-reembolso" style="color:#cfe6ec">Política de Reembolso</a></p>
     <p>Este site não faz parte do site do Facebook nem da Meta Platforms, Inc.</p>
   </div>
 </footer>
@@ -582,7 +599,12 @@ footer p{margin:0 0 8px}
     <label class="b-item" for="bx2"><input type="checkbox" id="bx2" value="gQ0qN"><img src="img/extra2.webp" alt="" width="64" height="96">
       <div><b>Passas no código… e a prova de condução?</b><span>O <em>Mapa da Prova Prática</em>: 10 mapas com o que o examinador quer ver, as manobras passo a passo e os erros que reprovam logo.</span><div class="pr"><s>5,90 €</s><strong>4,90 €</strong></div><div class="sim">Sim, quero juntar</div></div></label>
     <div class="b-tot"><span>Total a pagar</span><b id="bump-total">12,90 €</b></div>
-    <a class="btn" id="bump-ir" href="https://payhip.com/buy?link=vl2Wz" style="width:100%">Continuar para o pagamento
+    <label class="b-consent" for="bump-consent">
+      <input type="checkbox" id="bump-consent">
+      <span>Aceito o acesso imediato ao conteúdo digital e reconheço que, quando o fornecimento se iniciar, perco o direito de livre resolução, nos termos da Política de Reembolso.</span>
+    </label>
+    <a class="b-policy" id="bump-policy" href="#politica-reembolso">Ler a Política de Reembolso</a>
+    <a class="btn" id="bump-ir" role="link" aria-disabled="true" tabindex="0" style="width:100%">Continuar para o pagamento
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
     <p class="note">No passo seguinte pagas com <strong>MB WAY</strong> (confirmas na app) ou <strong>cartão</strong>.<br>Recebes os mapas logo no teu email.</p>
   </div>
@@ -596,16 +618,12 @@ footer p{margin:0 0 8px}
 </div>
 
 <script>
-// link do checkout Payhip: troca aqui quando o produto estiver criado
-var CHECKOUT = 'https://payhip.com/buy?link=vl2Wz';
-if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
-  a.href = CHECKOUT + location.search.replace(/^\?/, '&');
-});
 // Passo dos extras (order bumps) antes do checkout: abre ao clicar em qualquer botão de compra.
 // Os extras escolhidos vão juntos para o carrinho do Payhip, onde o desconto (17% sobre 5,90 €) é aplicado.
 (function () {
   var PRINCIPAL = 'vl2Wz';
   var bg = document.getElementById('bump'), ir = document.getElementById('bump-ir'), tot = document.getElementById('bump-total');
+  var consent = document.getElementById('bump-consent');
   var caixas = [document.getElementById('bx1'), document.getElementById('bx2')];
   var utm = location.search.replace(/^\?/, '');
   var ultimo = null;
@@ -617,27 +635,40 @@ if (CHECKOUT) document.querySelectorAll('a.comprar').forEach(function (a) {
       if (c.checked) { links.push(c.value); total += 4.90; }
     });
     var url = 'https://payhip.com/buy?s=1' + links.map(function (l) { return '&cart_links[]=' + l + '&qty[' + l + ']=1'; }).join('') + (utm ? '&' + utm : '');
-    ir.href = url; tot.textContent = euros(total);
+    if (consent.checked) ir.href = url;
+    else ir.removeAttribute('href');
+    ir.setAttribute('aria-disabled', String(!consent.checked));
+    tot.textContent = euros(total);
     ir.firstChild.nodeValue = (links.length > 1 ? 'Continuar para o pagamento' : 'Continuar só com os 50 mapas') + ' ';
     return total;
   }
   caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
-  function fechar() { bg.classList.remove('on'); document.body.style.overflow = ''; if (ultimo) ultimo.focus(); }
+  consent.addEventListener('change', atualizar);
+  function fechar(devolverFoco) { bg.classList.remove('on'); document.body.style.overflow = ''; if (devolverFoco !== false && ultimo) ultimo.focus(); }
+  document.getElementById('bump-policy').addEventListener('click', function () {
+    fechar(false);
+    document.getElementById('politica-titulo').focus({ preventScroll: true });
+  });
   document.getElementById('bump-x').onclick = fechar;
   bg.addEventListener('click', function (e) { if (e.target === bg) fechar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.classList.contains('on')) fechar(); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.comprar');
-    if (!a || !CHECKOUT) return;
+    if (!a) return;
     e.preventDefault();
-    ultimo = a; atualizar();
+    ultimo = a; consent.checked = false; atualizar();
     bg.classList.add('on'); document.body.style.overflow = 'hidden';
     document.getElementById('bump-x').focus({ preventScroll: true });
     bg.querySelector('.bump').scrollTop = 0;
   });
-  ir.addEventListener('click', function () {
-    // A Payhip envia InitiateCheckout ao abrir o checkout, com o carrinho final.
+  function exigirConsentimento(e) {
+    if (!consent.checked) { e.preventDefault(); consent.focus(); return; }
     atualizar();
+  }
+  ir.addEventListener('click', exigirConsentimento);
+  ir.addEventListener('auxclick', exigirConsentimento);
+  ir.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !consent.checked) exigirConsentimento(e);
   });
 })();
 
