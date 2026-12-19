@@ -308,6 +308,17 @@ footer p{margin:0 0 8px}
 .formato-cartao figcaption{padding:10px clamp(8px,2vw,16px) 13px;font-size:clamp(11px,2.8vw,13px);line-height:1.45;color:var(--mut)}
 .formato-cartao figcaption b{display:block;color:var(--teal);margin-bottom:3px;font-size:clamp(13px,3.55vw,17px)}
 .formatos-nota{margin:16px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:center;color:var(--teal-3);font-size:clamp(11px,2.9vw,13px)}
+
+/* selo da garantia */
+.gar-seal{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:12px 14px;border:2px solid #F6C21B;border-radius:14px;background:#FFF8E1}
+.gs-badge{position:relative;flex:0 0 96px;width:96px;height:96px;border-radius:50%;overflow:hidden;animation:gsPulse 2.6s ease-in-out infinite}
+.gs-badge svg{width:100%;height:100%;display:block}
+.gs-badge::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:gsShine 3.2s ease-in-out infinite}
+.gs-txt strong{display:block;font-size:1.08rem;color:#0A3A47}
+.gs-txt span{display:block;font-size:.92rem;line-height:1.4;color:#33505a;margin-top:2px}
+@keyframes gsShine{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes gsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.gs-badge,.gs-badge::after{animation:none}}
 </style>
 </head>
 <body>
@@ -557,6 +568,7 @@ footer p{margin:0 0 8px}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Atualizações gratuitas</b> sempre que o material for revisto</span></li>
       </ul>
       <div class="o-price"><div class="v">12,90<small> €</small></div><div class="t">Pagamento único · acesso imediato · sem mensalidades</div></div>
+      <div class="gar-seal" role="group" aria-label="Garantia de 7 dias"><div class="gs-badge"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#F6C21B"/><stop offset="1" stop-color="#C9930A"/></linearGradient><path id="gsc" d="M60,60 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><polygon points="60.0,1.0 66.8,8.4 75.3,3.0 79.9,12.0 89.5,8.9 91.7,18.7 101.7,18.3 101.3,28.3 111.1,30.5 108.0,40.1 117.0,44.7 111.6,53.2 119.0,60.0 111.6,66.8 117.0,75.3 108.0,79.9 111.1,89.5 101.3,91.7 101.7,101.7 91.7,101.3 89.5,111.1 79.9,108.0 75.3,117.0 66.8,111.6 60.0,119.0 53.2,111.6 44.7,117.0 40.1,108.0 30.5,111.1 28.3,101.3 18.3,101.7 18.7,91.7 8.9,89.5 12.0,79.9 3.0,75.3 8.4,66.8 1.0,60.0 8.4,53.2 3.0,44.7 12.0,40.1 8.9,30.5 18.7,28.3 18.3,18.3 28.3,18.7 30.5,8.9 40.1,12.0 44.7,3.0 53.2,8.4" fill="url(#gsg)"/><circle cx="60" cy="60" r="45" fill="#0A3A47"/><circle cx="60" cy="60" r="41" fill="none" stroke="#F6C21B" stroke-width="1.2" stroke-dasharray="2 3"/><text font-family="Poppins,Arial,sans-serif" font-size="8.5" font-weight="700" fill="#F6C21B" letter-spacing="2.2"><textPath href="#gsc" startOffset="50%" text-anchor="middle">GARANTIA · SATISFAÇÃO</textPath></text><text x="60" y="73" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="44" font-weight="800" fill="#F6C21B">7</text><text x="60" y="88" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff" letter-spacing="1.5">DIAS</text></svg></div><div class="gs-txt"><strong>Garantia de 7 dias</strong><span>Se os mapas não te ajudarem, escreve-nos nos 7 dias após a compra e devolvemos o dinheiro.</span></div></div>
       <a class="btn comprar" href="#comprar" style="width:100%">Quero os 50 mapas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       <div class="offer-trust" id="compra-com-confianca" role="group" aria-labelledby="trust-title">
