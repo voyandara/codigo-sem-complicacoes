@@ -826,9 +826,9 @@ document.addEventListener('click', function (e) {
 <script>
 // Testemunhos reais: acrescentar só com autorização escrita do cliente (primeiro nome + cidade).
 // Exemplo: {texto:'…', nome:'Ana', cidade:'Lisboa', data:'dezembro de 2026', foto:'img/tst-ana.webp'}
-var TESTEMUNHOS = [
-  {texto:'Sempre decorei os sinais e esquecia na semana seguinte. Com os mapas em imagem, as regras ficaram. No exame, a pergunta da autoestrada apareceu e eu via o mapa na cabeça.', nome:'Alana R.', cidade:'Coimbra', data:'dezembro de 2026', foto:'img/tst-alana.webp'}
-];
+var TESTEMUNHOS = [];
+// Guardado para quando houver mais testemunhos (autorizado por WhatsApp):
+// {texto:'Sempre decorei os sinais e esquecia na semana seguinte. Com os mapas em imagem, as regras ficaram. No exame, a pergunta da autoestrada apareceu e eu via o mapa na cabeça.', nome:'Alana R.', cidade:'Coimbra', data:'dezembro de 2026', foto:'img/tst-alana.webp'}
 (function () {
   if (!TESTEMUNHOS.length) return;
   var sec = document.getElementById('testemunhos'), track = document.getElementById('tst-track'), dots = document.getElementById('tst-dots');
