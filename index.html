@@ -328,11 +328,13 @@ footer p{margin:0 0 8px}
 .tst-track::-webkit-scrollbar{display:none}
 .tst-card{margin:0;flex:0 0 100%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 6px 18px rgba(13,75,92,.08);display:flex;gap:16px;align-items:flex-start}
 @media(min-width:760px){.tst-card{flex-basis:calc(50% - 8px)}}
-.tst-card img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}
+.tst-card img{flex:none;width:96px;height:128px;border-radius:10px;object-fit:cover;object-position:30% 50%;border:1px solid var(--line)}
 .tst-card blockquote{margin:0;font-size:1.02rem;line-height:1.55;color:var(--ink)}
 .tst-card figcaption{margin-top:10px;font-size:.9rem;color:var(--mut)}
 .tst-card figcaption b{color:var(--teal)}
 .tst-stars{color:var(--yel);letter-spacing:2px;font-size:1rem;margin-bottom:6px}
+.tst-track:has(> :only-child){justify-content:center}
+.tst-dots:has(> :only-child){display:none}
 .tst-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
 .tst-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
 .tst-dots button[aria-current="true"]{background:var(--teal);width:24px;border-radius:6px}
@@ -824,14 +826,16 @@ document.addEventListener('click', function (e) {
 <script>
 // Testemunhos reais: acrescentar só com autorização escrita do cliente (primeiro nome + cidade).
 // Exemplo: {texto:'…', nome:'Ana', cidade:'Lisboa', data:'dezembro de 2026', foto:'img/tst-ana.webp'}
-var TESTEMUNHOS = [];
+var TESTEMUNHOS = [
+  {texto:'Sempre decorei os sinais e esquecia na semana seguinte. Com os mapas em imagem, as regras ficaram. No exame, a pergunta da autoestrada apareceu e eu via o mapa na cabeça.', nome:'Alana R.', cidade:'Coimbra', data:'dezembro de 2026', foto:'img/tst-alana.webp'}
+];
 (function () {
   if (!TESTEMUNHOS.length) return;
   var sec = document.getElementById('testemunhos'), track = document.getElementById('tst-track'), dots = document.getElementById('tst-dots');
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   track.innerHTML = TESTEMUNHOS.map(function (t, i) {
     return '<figure class="tst-card" role="group" aria-label="Testemunho ' + (i + 1) + ' de ' + TESTEMUNHOS.length + '">' +
-      (t.foto ? '<img src="' + esc(t.foto) + '" alt="' + esc(t.nome) + '" loading="lazy" width="64" height="64">' : '') +
+      (t.foto ? '<img src="' + esc(t.foto) + '" alt="Mapas do Código Sem Complicações de ' + esc(t.nome) + '" loading="lazy" width="64" height="64">' : '') +
       '<div><blockquote>«' + esc(t.texto) + '»</blockquote>' +
       '<figcaption><b>' + esc(t.nome) + '</b>' + (t.cidade ? ', ' + esc(t.cidade) : '') + (t.data ? ' · ' + esc(t.data) : '') + '</figcaption></div></figure>';
   }).join('');
