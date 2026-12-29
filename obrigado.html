@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compra confirmada · Código Sem Complicações</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0d4b5c;--teal-3:#0a3a47;--yel:#f6c21b;--ink:#16252c;--mut:#52646c;--line:#d5e3e8;--bg-2:#eef5f7;--ok:#1f7f47;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2{line-height:1.16;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+.wrap{width:min(100% - 32px,1040px);margin:0 auto}
+.conf{background:#e7f5ec;color:#124d2b;font-size:15px}
+.conf .wrap{padding:12px 0;display:grid;grid-template-columns:22px 1fr;gap:10px}
+.conf svg{width:22px;height:22px;margin-top:1px}
+.topo{background:var(--teal-3);color:#fff;padding:26px 0 30px}
+.topo .wrap{display:grid;gap:24px}
+.topo h1{font-size:clamp(27px,7.4vw,44px);font-weight:800}
+.topo h1 em{font-style:normal;color:var(--yel)}
+.topo .sub{margin:12px 0 18px;color:#d6e6ea;max-width:34em}
+.preco{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.preco b{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
+.preco span{color:#d6e6ea;font-size:15px}
+.btn,.nao{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:12px;font:700 17px/1.25 Poppins,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;border:0;padding:12px 18px;transition:transform .16s}
+.btn{background:var(--yel);color:#0a3a47}
+.btn:active{transform:scale(.98)}
+.nao{background:none;color:inherit;font-weight:500;font-size:15px;min-height:48px;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.topo .nota{font-size:14px;color:#d6e6ea;margin-top:10px}
+:focus-visible{outline:3px solid #58b7cf;outline-offset:3px}
+.ecra{border-radius:18px;overflow:hidden;background:#f1f5f6}
+.tel{width:100%;max-width:352px;justify-self:center}
+.sec{padding:44px 0}
+.sec h2,.curto h2{font-size:clamp(23px,5.6vw,32px);font-weight:800;color:var(--teal)}
+.par{display:grid;gap:22px;align-items:center}
+.par p{color:var(--mut);margin-top:10px;max-width:34em}
+.cinza{background:var(--bg-2)}
+.cinza .ecra{border:1px solid var(--line)}
+.lista{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.lista li{padding:14px 0;border-bottom:1px solid var(--line)}
+.lista b{display:block;color:var(--teal)}
+.lista span{color:var(--mut)}
+.fim .btn,.fim .nao{max-width:460px}
+.fim .btn{margin-top:20px}
+.fim .nao{color:var(--mut)}
+.curto{min-height:70vh;padding:34px 0 48px}
+.curto .cx{max-width:520px;margin:0 auto}
+.curto p{color:var(--mut);margin-top:12px}
+.curto .preco{margin:20px 0 14px;color:var(--teal)}.curto .preco span{color:var(--mut)}
+.curto .nao{color:var(--mut)}
+.curto ul{margin:16px 0 0;padding-left:20px;color:var(--ink)}.curto li{margin:6px 0}
+[hidden]{display:none!important}
+@media(min-width:820px){
+ .topo{padding:40px 0}.tel{max-width:318px}.topo .wrap{grid-template-columns:1.15fr 1fr;align-items:center;gap:56px}
+ .topo .btn,.topo .nao{max-width:460px}
+ .par{grid-template-columns:1fr 1fr;gap:64px}.par.inv>:first-child{order:2}
+ .par .ecra{max-width:380px;justify-self:center}.sec{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="conf" role="status"><div class="wrap">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1f7f47"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#fff" stroke-width="2.4" fill="none"/></svg>
+  <p><b>Compra confirmada.</b> Enviámos os teus materiais para o email que usaste no pagamento. Se não os vires, procura em Spam ou Promoções.</p>
+</div></div>
+
+<main id="oferta">
+  <section class="topo"><div class="wrap">
+    <div>
+      <h1>Já tens os mapas. Agora treina com <em>300 perguntas</em> antes do exame.</h1>
+      <p class="sub">O Simulador PRO mostra-te onde ainda falhas e abre o mapa certo para corrigires.</p>
+      <div class="preco"><b>17,90 €</b><span>pagamento único, sem mensalidade</span></div>
+      <a class="btn" data-compra="completo" href="#">Quero o Simulador PRO</a>
+      <button class="nao" type="button" data-recusa>Não quero, fico só com os mapas</button>
+      <p class="nota">Usa o mesmo email da compra que acabaste de fazer.</p>
+    </div>
+    <div class="tel"><img src="img/sim-telemovel.webp" alt="Modo exame do Simulador PRO: ao entrar numa rotunda, a quem deves ceder passagem?" width="860" height="1752"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap par inv">
+    <div>
+      <h2>Falhaste? Sabes logo porquê.</h2>
+      <p>Na rotunda não vale a regra da direita. Cada pergunta traz a explicação e um botão para o mapa que ensina essa regra. Estudas o que te falta, em vez de voltares ao início.</p>
+    </div>
+    <div class="ecra"><img src="img/sim-pergunta.webp" alt="Resposta errada sobre rotundas, com explicação e botões Ver Mapa 14 e Ver percurso animado" width="676" height="1150" loading="lazy"></div>
+  </div></section>
+
+  <section class="sec cinza"><div class="wrap par">
+    <div>
+      <h2>Treina no formato da prova: 30 perguntas, 30 minutos.</h2>
+      <p>Podes falhar 3, tal como no exame. No fim vês o resultado, os erros e o mapa por onde começar.</p>
+    </div>
+    <div class="ecra"><img src="img/sim-resultado.webp" alt="Resultado de um exame de treino com 27 certas em 30" width="780" height="624" loading="lazy"></div>
+  </div></section>
+
+  <section class="sec fim"><div class="wrap">
+    <h2>O que passas a ter</h2>
+    <ul class="lista">
+      <li><b>300 perguntas ilustradas</b><span>Os 50 mapas têm perguntas, todas com explicação.</span></li>
+      <li><b>Treinos por tema</b><span>Velocidade, sinais, ultrapassagens, álcool, cruzamentos e outros.</span></li>
+      <li><b>Lista dos teus erros</b><span>Repetes só as que falhaste, até acertares.</span></li>
+      <li><b>Progresso guardado</b><span>Começas no telemóvel e continuas no computador.</span></li>
+      <li><b>Acesso na tua área de membros</b><span>São perguntas de treino feitas por nós. Não são as perguntas oficiais do IMT.</span></li>
+    </ul>
+    <a class="btn" data-compra="completo" href="#">Juntar o Simulador PRO por 17,90 €</a>
+    <button class="nao" type="button" data-recusa>Não quero, fico só com os mapas</button>
+  </div></section>
+</main>
+
+<main id="curto" class="curto" hidden><div class="wrap"><div class="cx">
+  <h2 id="curto-t" tabindex="-1">Preferes treinar só na reta final?</h2>
+  <p>Fica com o Simulador PRO durante 15 dias. É tudo igual ao acesso completo: 300 perguntas, modo exame e a lista dos teus erros.</p>
+  <ul>
+    <li>Os 15 dias só começam quando abres o simulador pela primeira vez.</li>
+    <li>Podes comprar hoje e guardar para mais perto do exame.</li>
+    <li>É um pagamento único: não renova nem cobra mais nada.</li>
+  </ul>
+  <div class="preco"><b>9,90 €</b><span>15 dias de acesso</span></div>
+  <a class="btn" data-compra="curto" href="#">Quero 15 dias por 9,90 €</a>
+  <a class="nao" href="https://codigo-area.pages.dev/">Não quero, abrir os meus mapas</a>
+  <p style="font-size:14px">Usa o mesmo email da compra que acabaste de fazer.</p>
+</div></div></main>
+
+<script>
+// Códigos dos produtos na Payhip.
+var PRODUTO = { completo: 'UmLDx', curto: 'dpI3R' };
+document.querySelectorAll('[data-compra]').forEach(function (a) {
+  var id = PRODUTO[a.getAttribute('data-compra')];
+  if (id) a.href = 'https://payhip.com/buy?s=1&cart_links[]=' + id + '&qty[' + id + ']=1';
+  else a.addEventListener('click', function (e) { e.preventDefault(); });
+});
+document.querySelectorAll('[data-recusa]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.getElementById('oferta').hidden = true;
+    document.getElementById('curto').hidden = false;
+    window.scrollTo(0, 0);
+    document.getElementById('curto-t').focus({ preventScroll: true });
+  });
+});
+</script>
+</body>
+</html>
